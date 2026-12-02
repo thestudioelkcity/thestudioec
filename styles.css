@@ -81,7 +81,8 @@ html{scroll-behavior:smooth}
   *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
 }
 body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--font-body); font-size:17px; line-height:1.65}
-img{max-width:100%; height:auto; display:block}a{color:inherit}
+img{max-width:100%; height:auto; display:block}
+a{color:inherit}
 .wrap{max-width:var(--wrap); margin-inline:auto; padding-inline:32px}
 .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
 .skip-link{position:absolute; left:-999px; top:0; z-index:100; background:var(--ink); color:var(--paper); padding:10px 16px; border-radius:0 0 6px 0}
@@ -100,16 +101,15 @@ p{margin:0 0 1em; color:var(--ink-soft); max-width:60ch}
 .wordmark-lockup{display:flex; flex-direction:column; align-items:center; text-align:center; line-height:1}
 .wordmark-lockup .wm-the{font-family:var(--font-display); font-size:.85rem; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-soft)}
 .wordmark-lockup .wm-studio{font-family:var(--font-display); font-weight:500; font-size:1.7rem; letter-spacing:.01em; margin-top:2px}
-.wordmark-lockup hr{width:100%; border:none; border-top:1px solid var(--ink); margin:8px 0}
 .wordmark-lockup .wm-rule{display:block; width:100%; height:0; border-top:1px solid var(--ink); margin:8px 0}
 .wordmark-lockup.large{width:min(1100px, 94vw)}
 .wordmark-lockup.large .wm-studio{font-size:3.2rem}
 .wordmark-lockup.large .wm-the, .wordmark-lockup.large .wm-place{
   font-size:1.05rem; line-height:1.45; display:block; width:100%;
 }
-.wordmark-lockup.large hr{margin:14px 0}
 
 .wordmark-lockup.large .wm-rule{margin:14px 0}
+.wordmark-lockup.small{width:120px; position:relative}
 /* ================= SEASONAL ACCENT — a small glaze-drip on the wordmark's rule ================= */
 /* Color set automatically by script.js based on today's date — see SPECIAL_DATES
    there for one-day recurring overrides (anniversaries etc). No HTML changes
@@ -185,8 +185,7 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .hero{position:relative; background:var(--ink)}
 .photo-slideshow{position:relative; width:100%; overflow:hidden}
 .photo-slideshow img{
-  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
-  opacity:0;
+  position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; object-fit:cover;  opacity:0;
 }
 .photo-slideshow img.is-active{
   animation:heroFade var(--hero-cycle-duration, 24s) infinite;
@@ -214,8 +213,7 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .carousel{position:relative; width:100%; overflow:hidden; border:1.5px solid var(--ochre-deep); background:var(--panel)}
 .carousel-stage{position:relative; width:100%; height:520px}
 .carousel-stage .carousel-slide{
-  position:absolute; inset:0; width:100%; height:100%;
-  opacity:0; transition:opacity .6s ease; cursor:zoom-in;
+  position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%;  opacity:0; transition:opacity .6s ease; cursor:zoom-in;
   background:var(--panel); border:none; padding:0; margin:0; display:block;
   pointer-events:none; /* stacked slides are still clickable through opacity:0 unless disabled — only the visible one should respond */
 }
@@ -239,8 +237,7 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 }
 
 .lightbox{
-  position:fixed; inset:0; background:rgba(20,17,14,.94); z-index:200;
-  display:flex; align-items:center; justify-content:center; padding:48px;
+  position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(20,17,14,.94); z-index:200;  display:flex; align-items:center; justify-content:center; padding:48px;
 }
 .lightbox[hidden]{display:none}
 .lightbox img{max-width:100%; max-height:100%; object-fit:contain; box-shadow:0 20px 60px rgba(0,0,0,.4)}
@@ -257,11 +254,12 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .hero-lockup-wrap .wordmark-lockup .wm-the,
 .hero-lockup-wrap .wordmark-lockup .wm-place{color:rgba(255,255,255,.85)}
 .hero-lockup-wrap .wordmark-lockup .wm-studio{color:#fff}
-.hero-lockup-wrap .wordmark-lockup hr{border-top-color:rgba(255,255,255,.75)}
+
+.hero-lockup-wrap .wordmark-lockup .wm-rule{border-top-color:rgba(255,255,255,.75)}
 
 .hero-sub-wrap{padding:40px 0 8px; text-align:center}
-.hero-lockup-wrap .wordmark-lockup .wm-rule{border-top-color:rgba(255,255,255,.75)}.hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:18px}
-
+.hero-sub{max-width:52ch; margin:0 auto; font-size:1.05rem}
+.hero-actions{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:18px}
 .btn{
   display:inline-block; text-decoration:none; font-family:var(--font-body); font-size:.9rem;
   letter-spacing:.02em; padding:12px 24px; border-radius:24px; border:1px solid var(--ink); cursor:pointer;
@@ -287,7 +285,8 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .overview-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px}
 .overview-card{display:flex; flex-direction:column; gap:12px; text-decoration:none; color:inherit}
 .overview-card img{aspect-ratio:3/2; object-fit:cover; width:100%}
-.overview-card h2{margin:0; font-size:1.15rem; font-weight:600; font-family:var(--font-body)}.overview-card p{font-size:.95rem; margin:0}
+.overview-card h2{margin:0; font-size:1.15rem; font-weight:600; font-family:var(--font-body)}
+.overview-card p{font-size:.95rem; margin:0}
 
 .overview-card.is-membership{
   background:var(--clay); color:var(--on-light-text); padding:18px; border-radius:4px; border:1px solid var(--clay-deep);
@@ -417,3 +416,12 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .address-link{color:inherit; text-decoration:underline; text-underline-offset:3px}
 .footer-hours{font-size:.85rem; color:var(--ink-soft); margin:0 auto 14px}
 .footer-fine{font-size:.78rem; color:var(--ink-soft); opacity:.7; margin:0 auto}
+
+/* ================= INDEX: location block helpers ================= */
+.hours-label{font-size:.85rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); margin:8px auto; text-align:center; max-width:400px}
+.location .hours-list{margin:0 auto 24px}
+.section-title-center{text-align:center; margin-bottom:8px}
+.section-note-center{text-align:center; margin:0 auto 1em}
+.member-note{font-size:.88rem; margin:8px auto 0; text-align:center; max-width:500px}
+.member-note a{color:var(--clay-deep); text-decoration:underline}
+.footer-fine a{color:inherit; text-decoration:underline}
