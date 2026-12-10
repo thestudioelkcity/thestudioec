@@ -357,8 +357,8 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .class-meta{font-size:.83rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px}
 @media (max-width:700px){ .class-item{grid-template-columns:1fr} }
 
-.schedule-block{margin-top:8px; text-align:center}
-.schedule-block img{max-width:480px; margin:0 auto; border:1px solid var(--line)}
+.schedule-block{margin:8px 0 0; text-align:center}
+.schedule-block img{width:100%; max-width:480px; margin:0 auto; border:1px solid var(--line)}
 .schedule-caption{font-size:.85rem; color:var(--ink-soft); margin:12px auto 0; text-align:center}
 
 /* ================= MEMBERSHIP ================= */
