@@ -1,3 +1,4 @@
+// After editing this file, change ?v=... on the script.js link in every page (Cloudflare caches this file for hours).
 // Mobile nav toggle
 const navToggle = document.getElementById('navToggle');
 const navList = document.getElementById('navList');
@@ -22,7 +23,7 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // Photo slideshow — powers the hero banner and the montage sections.
 // Any element with class="photo-slideshow" gets picked up automatically.
 //
-// Markup: the FIRST photo uses src="...", every photo after it uses
+// Markup: the FIRST photo uses src="...", every photo after it uses src="data:," plus
 // data-src="..." so it isn't downloaded until it's about to be shown.
 // Photos load one at a time, only while the slideshow is on screen.
 // Missing image files just get skipped, no errors.
@@ -44,14 +45,14 @@ Array.from(document.querySelectorAll('.photo-slideshow')).forEach(container => {
   function load(img) {
     if (loading.has(img)) return loading.get(img);
     const p = new Promise(resolve => {
-      const src = img.getAttribute('src');
-      if (src && img.complete) { resolve(img.naturalWidth > 0); return; }
+      // data-src photos carry a blank placeholder src="data:," until their turn comes.
+      const want = img.dataset.src;
+      const swap = want && img.getAttribute('src') !== want;
+      if (!swap && img.complete) { resolve(img.naturalWidth > 0); return; }
       img.addEventListener('load', () => resolve(true), { once: true });
       img.addEventListener('error', () => resolve(false), { once: true });
-      if (!src) {
-        if (img.dataset.src) img.src = img.dataset.src;
-        else resolve(false);
-      }
+      if (swap) img.src = want;
+      else if (!img.getAttribute('src')) resolve(false);
     });
     loading.set(img, p);
     return p;

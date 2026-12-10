@@ -1,3 +1,4 @@
+/* After editing this file, change ?v=... on the styles.css link in every page (Cloudflare caches this file for hours). */
 /* =====================================================
    THE STUDIO — design tokens (v5)
    Base template: morningceramics.com's structure (stacked
@@ -350,6 +351,7 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .class-item:first-child{border-top:none}
 .class-item img{aspect-ratio:4/3; object-fit:cover; width:100%}
 .class-item h3{margin-bottom:6px}
+.class-item h2.item-title{font-size:1.15rem; font-weight:600; font-family:var(--font-body); margin-bottom:6px} /* same look as h3, correct heading order */
 .class-meta{font-size:.83rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px}
 @media (max-width:700px){ .class-item{grid-template-columns:1fr} }
 
