@@ -370,12 +370,14 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .price-line{font-size:1.05rem; margin:1.2em 0; color:var(--ink)}
 
 /* ================= GALLERY ================= */
-.masonry{column-count:3; column-gap:20px; margin-top:8px}
-.masonry figure{margin:0 0 20px; break-inside:avoid}
-.masonry img{width:100%; display:block}
-.masonry figcaption{font-size:.82rem; color:var(--ochre-deep); padding-top:8px}
-@media (max-width:900px){ .masonry{column-count:2} }
-@media (max-width:560px){ .masonry{column-count:1} }
+/* Even grid: every tile is cropped to the same 4:3 shape, so tall photos don't stand out */
+.product-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:8px}
+.product-grid figure{margin:0}
+.product-grid img{width:100%; aspect-ratio:4/3; object-fit:cover; display:block}
+.product-grid figcaption{font-size:.82rem; color:var(--ochre-deep); padding-top:8px}
+.product-grid figcaption:empty{display:none}
+@media (max-width:900px){ .product-grid{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .product-grid{grid-template-columns:1fr} }
 
 /* ================= VISIT ================= */
 .visit-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px; margin-top:8px}
