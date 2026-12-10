@@ -182,7 +182,7 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 /* ================= HERO — crossfade photo montage ================= */
 /* ================= PHOTO SLIDESHOW (shared base — crossfade montage) ================= */
 /* New montage? Add class="photo-slideshow" + your own size class below */
-.hero{position:relative; background:var(--ink)}
+.hero{position:relative; background:#221f1a} /* fixed dark, not var(--ink): --ink turns cream in dark mode */
 .photo-slideshow{position:relative; width:100%; overflow:hidden}
 .photo-slideshow img{
   position:absolute; top:0; left:0; right:0; bottom:0; width:100%; height:100%; object-fit:cover;  opacity:0;
