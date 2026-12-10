@@ -15,6 +15,11 @@ if (navToggle && navList) {
   });
 }
 
+// Member quotes: hide the section until it has a quote (fallback for browsers without CSS :has)
+document.querySelectorAll('.member-quotes').forEach(sec => {
+  if (!sec.querySelector('.member-quote')) sec.hidden = true;
+});
+
 // Footer year
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
