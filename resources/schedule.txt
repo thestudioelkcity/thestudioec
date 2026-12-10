@@ -1,0 +1,23 @@
+# ============================================================
+#  MONTHLY SCHEDULE for the homepage
+#
+#  How to update each month:
+#   1. Change the "Month:" line.
+#   2. One event per line:  when | what
+#      (the | key is above Enter, hold Shift and press \ )
+#   3. "Note:" lines show at the bottom, under a thin line.
+#   4. Save the file. Email addresses turn into links by themselves.
+#
+#  Lines starting with # are instructions and never show on the site.
+#  Blank lines are fine.
+#  Optional: drop the new month's flyer in this folder as
+#  monthly-schedule.jpg and it shows beside the list.
+# ============================================================
+
+Month: December at The Studio
+
+Saturdays, 10:00-3:00 | Come in to glaze bisque, paint a pre-drawn canvas, or paint Christmas ornaments
+Dec 10, 6:30-8:30 pm | Canvas paint night
+Dec 11, 6:30-8:30 pm | Felt ornament night
+
+Note: Private holiday parties: email amcreativestudio.21@gmail.com

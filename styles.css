@@ -355,8 +355,24 @@ html.seasonal-metallic .wordmark-lockup.small::after{
 .class-meta{font-size:.83rem; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.04em; margin-bottom:8px}
 @media (max-width:700px){ .class-item{grid-template-columns:1fr} }
 
-.schedule-block{margin:8px 0 0; text-align:center}
-.schedule-block img{width:100%; max-width:480px; margin:0 auto; border:1px solid var(--line)}
+/* Monthly schedule: text list (the real schedule) + the owner's flyer beside it as decoration */
+.schedule-block{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,320px); gap:40px; align-items:start; max-width:860px; margin:8px auto 0}
+.schedule-text{background:var(--panel); border:1px solid var(--line); padding:28px 32px}
+.schedule-month{font-family:var(--font-display); font-weight:500; font-size:1.5rem; margin-bottom:14px}
+.schedule-list{list-style:none; margin:0; padding:0}
+.schedule-list li{padding:12px 0; border-top:1px solid var(--line)}
+.schedule-list li:first-child{border-top:none; padding-top:0}
+.schedule-list b{display:block; font-weight:600; color:var(--clay-deep); font-size:.9rem; letter-spacing:.02em; margin-bottom:2px}
+.schedule-extra{margin:16px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:.95rem}
+.schedule-extra + .schedule-extra{margin-top:6px; padding-top:0; border-top:none}
+.schedule-fallback{margin:0}
+.schedule-extra a{overflow-wrap:anywhere}
+.schedule-flyer{width:100%; border:1px solid var(--line)}
+@media (max-width:760px){
+  .schedule-block{grid-template-columns:1fr; gap:24px}
+  .schedule-text{padding:22px 20px}
+  .schedule-flyer{max-width:320px; margin:0 auto}
+}
 .schedule-caption{font-size:.85rem; color:var(--ink-soft); margin:12px auto 0; text-align:center}
 
 /* ================= MEMBERSHIP ================= */

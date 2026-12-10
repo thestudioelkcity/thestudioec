@@ -298,3 +298,50 @@ Array.from(document.querySelectorAll('.carousel')).forEach(carousel => {
 
   root.classList.add('seasonal-' + season);
 })();
+
+// ---------------------------------------------------------------
+// Monthly schedule — reads resources/schedule.txt and builds the list
+// in #monthlySchedule on the homepage. Format is explained at the top
+// of schedule.txt. If the file can't be read, the Facebook fallback
+// that's already in the HTML stays put.
+// ---------------------------------------------------------------
+const scheduleBox = document.getElementById('monthlySchedule');
+if (scheduleBox) {
+  const esc = t => t.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  // Escape first, then turn email addresses and web links into links
+  const linkify = t => esc(t)
+    .replace(/\b[\w.+-]+@[\w-]+(\.[\w-]+)+\b/g, m => `<a href="mailto:${m}">${m}</a>`)
+    .replace(/\bhttps?:\/\/[^\s<]+[^\s<.,;:!?)]/g, m => `<a href="${m}" target="_blank" rel="noopener">${m}</a>`);
+
+  // ?t= skips Cloudflare's cache so Annie's edits show right away
+  fetch('resources/schedule.txt?t=' + Date.now())
+    .then(r => r.ok ? r.text() : Promise.reject(r.status))
+    .then(text => {
+      let month = '';
+      const events = [], notes = [];
+      text.replace(/^\uFEFF/, '').split(/\r?\n/).forEach(raw => {
+        const line = raw.trim();
+        if (!line || line.startsWith('#')) return;
+        const tag = line.match(/^(month|note)\s*:\s*(.*)$/i);
+        if (tag) {
+          if (tag[1].toLowerCase() === 'month') month = tag[2];
+          else if (tag[2]) notes.push(tag[2]);
+          return;
+        }
+        const bar = line.indexOf('|');
+        events.push(bar === -1
+          ? { when: '', what: line }
+          : { when: line.slice(0, bar).trim(), what: line.slice(bar + 1).trim() });
+      });
+      if (!month && !events.length && !notes.length) return; // empty file: keep the fallback
+
+      let html = month ? `<h3 class="schedule-month">${esc(month)}</h3>` : '';
+      if (events.length) {
+        html += '<ul class="schedule-list">' + events.map(e =>
+          `<li>${e.when ? `<b>${esc(e.when)}</b> ` : ''}${linkify(e.what)}</li>`).join('') + '</ul>';
+      }
+      html += notes.map(n => `<p class="schedule-extra">${linkify(n)}</p>`).join('');
+      scheduleBox.innerHTML = html;
+    })
+    .catch(() => { /* leave the fallback text */ });
+}

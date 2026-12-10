@@ -12,7 +12,7 @@
 <meta property="og:description" content="Intro to adult pottery, After School Art, monthly workshops, private lessons, and studio membership at The Studio in Elk City, Oklahoma.">
 <meta property="og:image" content="https://thestudioec.art/og-image.png">
 <meta property="og:url" content="https://thestudioec.art/">
-<link rel="stylesheet" href="styles.css?v=20261210f">
+<link rel="stylesheet" href="styles.css?v=20261210g">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -173,10 +173,13 @@
     <div class="class-section">
       <h2 class="section-title-center">Upcoming Workshops &amp; Studio Events</h2>
       <p class="section-note-center">Updated as dates are set &mdash; check <a href="https://www.facebook.com/amcreativestudioec/events">Facebook</a> for updates</p>
-      <figure class="schedule-block">
-        <!-- Monthly: when you swap monthly-schedule.jpg, edit only the alt text after "Events:" -->
-        <img src="resources/monthly-schedule.jpg" alt="This month at The Studio. Events: open Saturdays 10:00 to 3:00 to glaze bisque, paint a pre-drawn canvas, or paint Christmas ornaments; canvas paint night on the 10th and felt ornament night on the 11th, 6:30 to 8:30; email amcreativestudio.21@gmail.com for private holiday parties." width="1200" height="1600" loading="lazy">
-      </figure>
+      <div class="schedule-block">
+        <!-- The schedule text comes from resources/schedule.txt (edit that file, not this one). -->
+        <div class="schedule-text" id="monthlySchedule" aria-live="polite">
+          <p class="schedule-fallback">This month's schedule is on our <a href="https://www.facebook.com/amcreativestudioec/events">Facebook events page</a>.</p>
+        </div>
+        <img class="schedule-flyer" src="resources/monthly-schedule.jpg" alt="" width="1200" height="1600" loading="lazy">
+      </div>
     </div>
 
     <p class="member-note">Studio member? Check current member hours on the <a href="membership.html">Membership</a> page.</p>
@@ -212,6 +215,6 @@
     <p class="footer-fine">&copy; <span id="year"></span> The Studio, Elk City, OK.</p>
   </div>
 </footer>
-<script src="script.js?v=20261210f"></script>
+<script src="script.js?v=20261210g"></script>
 </body>
 </html>
