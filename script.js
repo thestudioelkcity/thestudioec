@@ -21,42 +21,93 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
 // ---------------------------------------------------------------
 // Photo slideshow — powers the hero banner and the montage sections.
 // Any element with class="photo-slideshow" gets picked up automatically.
+//
+// Markup: the FIRST photo uses src="...", every photo after it uses
+// data-src="..." so it isn't downloaded until it's about to be shown.
+// Photos load one at a time, only while the slideshow is on screen.
 // Missing image files just get skipped, no errors.
 // ---------------------------------------------------------------
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 Array.from(document.querySelectorAll('.photo-slideshow')).forEach(container => {
-  const slides = Array.from(container.querySelectorAll('img'));
+  let slides = Array.from(container.querySelectorAll('img'));
   if (!slides.length) return;
 
-  const SECONDS_PER_SLIDE = 6;
+  const SLIDE_MS = 6000;
+  let current = null;   // the photo showing right now
+  let timer = null;
+  let busy = false;
+  let onScreen = false;
 
-  const checks = slides.map(img => new Promise(resolve => {
-    if (img.complete) {
-      resolve({ img, ok: img.naturalWidth > 0 });
-      return;
-    }
-    img.addEventListener('load', () => resolve({ img, ok: true }), { once: true });
-    img.addEventListener('error', () => resolve({ img, ok: false }), { once: true });
-  }));
-
-  Promise.all(checks).then(results => {
-    const working = [];
-    results.forEach(({ img, ok }) => {
-      if (ok) {
-        working.push(img);
-      } else {
-        img.remove(); // missing slot — just isn't part of the rotation
+  // Load one photo (only once). Resolves true if it exists, false if the slot is empty.
+  const loading = new Map();
+  function load(img) {
+    if (loading.has(img)) return loading.get(img);
+    const p = new Promise(resolve => {
+      const src = img.getAttribute('src');
+      if (src && img.complete) { resolve(img.naturalWidth > 0); return; }
+      img.addEventListener('load', () => resolve(true), { once: true });
+      img.addEventListener('error', () => resolve(false), { once: true });
+      if (!src) {
+        if (img.dataset.src) img.src = img.dataset.src;
+        else resolve(false);
       }
     });
+    loading.set(img, p);
+    return p;
+  }
 
-    if (!working.length) return; // no photos at all — area stays empty, not broken
+  // The next photo after `from` that actually exists; empty slots are removed on the way.
+  async function findNext(from) {
+    const start = slides.indexOf(from);
+    const order = slides.slice(start + 1).concat(slides.slice(0, start + 1));
+    for (const img of order) {
+      if (await load(img)) return img;
+      img.remove(); // missing slot — just isn't part of the rotation
+      slides = slides.filter(s => s !== img);
+    }
+    return null; // no photos at all — area stays empty, not broken
+  }
 
-    const cycleDuration = working.length * SECONDS_PER_SLIDE;
-    working.forEach((img, i) => {
-      img.classList.add('is-active');
-      img.style.setProperty('--hero-cycle-duration', `${cycleDuration}s`);
-      img.style.setProperty('--hero-delay', `${i * SECONDS_PER_SLIDE}s`);
-    });
-  });
+  function schedule() {
+    clearTimeout(timer);
+    if (reduceMotion || !onScreen || document.hidden || slides.length < 2) return;
+    timer = setTimeout(advance, SLIDE_MS);
+  }
+
+  async function advance() {
+    if (busy) return;
+    busy = true;
+    const next = await findNext(current);
+    busy = false;
+    if (!next) return;
+    if (next !== current) {
+      if (current) current.classList.remove('is-active');
+      next.classList.add('is-active');
+      current = next;
+      container.classList.add('is-running');
+    }
+    // Start fetching the following photo now, so it's ready when its turn comes.
+    if (!reduceMotion && slides.length > 1) {
+      load(slides[(slides.indexOf(current) + 1) % slides.length]);
+    }
+    schedule();
+  }
+
+  function setOnScreen(visible) {
+    onScreen = visible;
+    if (visible && !current) advance();
+    else schedule();
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      setOnScreen(entries[entries.length - 1].isIntersecting);
+    }, { rootMargin: '200px 0px' }).observe(container);
+  } else {
+    setOnScreen(true);
+  }
+  document.addEventListener('visibilitychange', schedule);
 });
 
 // ---------------------------------------------------------------
