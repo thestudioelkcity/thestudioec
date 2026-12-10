@@ -249,7 +249,7 @@ Array.from(document.querySelectorAll('.carousel')).forEach(carousel => {
 // ---------------------------------------------------------------
 (function setSeasonalAccent() {
   const SPECIAL_DATES = [
-    { name: "Website Anniversary", month: 9, day: 4, type: "silver" }, // update the day if launch slips
+    { name: "Website Anniversary", month: 12, day: 12, type: "silver" },
     { name: "Studio Anniversary",  month: 8, day: 1, type: "gold" },
   ];
 
